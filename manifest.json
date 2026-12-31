@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Lead Finder → Excel",
+  "version": "1.0.0",
+  "description": "Scrape people from Apollo, RocketReach, SignalHire & Kaspr result pages (while you're logged in) and export to Excel.",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": [
+    "https://*.apollo.io/*",
+    "https://*.rocketreach.co/*",
+    "https://*.signalhire.com/*",
+    "https://*.kaspr.io/*"
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Lead Finder" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.apollo.io/*",
+        "https://*.rocketreach.co/*",
+        "https://*.signalhire.com/*",
+        "https://*.kaspr.io/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

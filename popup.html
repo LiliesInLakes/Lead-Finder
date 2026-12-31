@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body{width:380px;font:13px system-ui,sans-serif;margin:0;padding:12px;color:#1a1a1a}
+  h3{margin:0 0 8px;font-size:15px}
+  label{display:block;font-weight:600;margin:8px 0 3px}
+  input[type=text],textarea{width:100%;box-sizing:border-box;padding:6px;border:1px solid #ccc;border-radius:6px;font:inherit}
+  textarea{height:90px;resize:vertical}
+  .row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  button{flex:1;padding:8px;border:0;border-radius:6px;background:#2f5bea;color:#fff;font-weight:600;cursor:pointer}
+  button.sec{background:#eef1fb;color:#2f5bea}
+  button.danger{background:#fdecec;color:#c62828;flex:0 0 auto}
+  .sites label{display:inline-block;font-weight:400;margin-right:10px}
+  #status{margin-top:10px;padding:8px;background:#f5f5f5;border-radius:6px;min-height:18px;font-size:12px}
+  .hint{color:#666;font-size:11px;margin-top:2px}
+</style>
+</head>
+<body>
+<h3>Lead Finder → Excel</h3>
+
+<label>Job titles (comma separated)</label>
+<input type="text" id="titles" value="marketing, partnership, outreach">
+
+<label>Companies (one per line — past sponsors of ICPC-type events)</label>
+<textarea id="companies" placeholder="JetBrains&#10;Jane Street&#10;..."></textarea>
+<div class="hint" id="queueInfo"></div>
+
+<label>Sites</label>
+<div class="sites">
+  <label><input type="checkbox" id="s_apollo" checked> Apollo</label>
+  <label><input type="checkbox" id="s_rr" checked> RocketReach</label>
+  <label><input type="checkbox" id="s_sh"> SignalHire</label>
+  <label><input type="checkbox" id="s_kaspr"> Kaspr</label>
+</div>
+
+<div class="row">
+  <button id="openNext">1) Open next company</button>
+  <button id="scrape">2) Scrape this page</button>
+</div>
+<div class="row">
+  <button class="sec" id="export">Download Excel (.xlsx)</button>
+  <button class="danger" id="clear">Clear</button>
+</div>
+<div id="status">Ready.</div>
+
+<script src="xlsx.full.min.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
